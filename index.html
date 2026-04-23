@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>CUET Chemistry 2026 · Premium Mock Test 2 · Hard Level</title>
+  <!-- Google Fonts & Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- Libraries -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(-45deg, #e0f2fe, #f0fdf4, #fef9c3, #ede9fe);
+      background-size: 400% 400%;
+      animation: gradientBG 12s ease infinite;
+      color: #0f172a;
+      overflow-x: hidden;
+      transition: background 0.2s, color 0.2s;
+      opacity: 0;
+      animation: pageFadeIn 0.5s ease-out forwards;
+    }
+
+    @keyframes gradientBG {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    @keyframes pageFadeIn {
+      0% { opacity: 0; transform: translateY(6px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    body.dark {
+      background: #020617;
+      color: #e2e8f0;
+    }
+
+    body.dark .card-modern {
+      background: rgba(30, 41, 59, 0.85);
+      backdrop-filter: blur(16px);
+      border-color: rgba(51, 65, 85, 0.6);
+    }
+
+    body.dark .card-header {
+      background: transparent;
+      border-bottom-color: #334155;
+      color: #f1f5f9;
+    }
+
+    body.dark .option-item {
+      background: #0f172a;
+      border-color: #334155;
+      color: #e2e8f0;
+    }
+
+    body.dark .option-item.active-opt {
+      background: linear-gradient(135deg, #1e3a8a, #1e40af);
+      color: white;
+    }
+
+    body.dark .q-text {
+      background: #1e293b;
+      border-left-color: #f59e0b;
+      color: #f8fafc;
+    }
+
+    body.dark .pal-num {
+      background: #334155;
+      color: #f1f5f9;
+    }
+
+    body.dark .analysis-box {
+      background: #0f172a;
+    }
+
+    body.dark .correct-opt {
+      background: #064e3b !important;
+      border-color: #10b981 !important;
+      color: #ccf0e6;
+    }
+
+    body.dark .wrong-opt {
+      background: #7f1a1a !important;
+      border-color: #f87171 !important;
+      color: #ffe0e0;
+    }
+
+    body.dark .notice-banner {
+      background: #2d1f00;
+      color: #ffedd5;
+      border-left-color: #fb923c;
+    }
+
+    :root {
+      --nta-primary: #0f3b2c;
+      --nta-accent: #e67e22;
+      --nta-success: #10b981;
+      --nta-danger: #ef4444;
+      --nta-gold: #fbbf24;
+    }
+
+    .card-modern {
+      background: rgba(255, 255, 255, 0.7);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-radius: 28px;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+      margin-bottom: 20px;
+      transition: all 0.25s ease;
+      overflow: hidden;
+    }
+
+    .card-modern:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+    }
+
+    .card-header {
+      padding: 18px 20px;
+      background: transparent;
+      border-bottom: 1px solid #eef2ff;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .loading-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(15, 23, 42, 0.96);
+      backdrop-filter: blur(12px);
+      z-index: 2000;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .loader-spinner {
+      width: 56px;
+      height: 56px;
+      border: 4px solid rgba(255, 255, 255, 0.2);
+      border-top: 4px solid var(--nta-accent);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .app-header {
+      background: linear-gradient(135deg, #0f3b2c 0%, #1e5a4a 100%);
+      padding: 12px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo i {
+      font-size: 1.8rem;
+      color: #facc15;
+    }
+
+    .logo h2 {
+      font-size: 1rem;
+      color: white;
+      font-weight: 700;
+    }
+
+    .badge-user {
+      background: #1e6b66;
+      padding: 6px 14px;
+      border-radius: 40px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: white;
+    }
+
+    .version-tag {
+      font-size: 0.7rem;
+      background: #1e6b66;
+      border-radius: 20px;
+      padding: 2px 10px;
+      color: #ffe6b3;
+      margin-left: 8px;
+    }
+
+    .container {
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    .welcome-hero {
+      text-align: center;
+      padding: 28px 20px;
+    }
+
+    .welcome-hero i {
+      font-size: 4rem;
+      color: var(--nta-primary);
+      background: #dcfce7;
+      padding: 20px;
+      border-radius: 60px;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(11, 59, 63, 0.2); }
+      70% { box-shadow: 0 0 0 12px rgba(11, 59, 63, 0); }
+      100% { box-shadow: 0 0 0 0; }
+    }
+
+    .input-group {
+      background: #f1f5f9;
+      border-radius: 60px;
+      padding: 4px 18px;
+      display: flex;
+      align-items: center;
+      margin: 20px 0;
+      border: 1px solid #e2e8f0;
+    }
+
+    .input-group input {
+      border: none;
+      background: transparent;
+      padding: 14px 12px;
+      font-size: 1rem;
+      flex: 1;
+      outline: none;
+      font-weight: 500;
+    }
+
+    .btn-block {
+      width: 100%;
+      padding: 15px;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 1rem;
+      border: none;
+      cursor: pointer;
+      background: linear-gradient(135deg, #0f3b2c, #1e5a4a);
+      color: white;
+      transition: all 0.2s ease;
+    }
+
+    .btn-block:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px rgba(15, 118, 110, 0.3);
+    }
+
+    .btn-block:active {
+      transform: scale(0.96);
+    }
+
+    .btn-outline {
+      background: white;
+      border: 1.5px solid #cbd5e1;
+      color: #1e293b;
+    }
+
+    body.dark .btn-outline {
+      background: #1e293b;
+      border-color: #475569;
+      color: #f1f5f9;
+    }
+
+    .flex-btns {
+      display: flex;
+      gap: 12px;
+      margin-top: 12px;
+      flex-wrap: wrap;
+    }
+
+    .flex-btns button {
+      flex: 1;
+      margin-top: 0;
+    }
+
+    .question-panel {
+      padding: 20px;
+    }
+
+    .q-text {
+      font-size: 1.1rem;
+      font-weight: 500;
+      line-height: 1.5;
+      background: linear-gradient(135deg, #fff7ed, #fffbeb);
+      padding: 20px;
+      border-radius: 24px;
+      margin: 16px 0;
+      border-left: 6px solid #f97316;
+      box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.05);
+    }
+
+    .chapter-tag {
+      display: inline-block;
+      background: #0f3b2c;
+      color: white;
+      padding: 4px 14px;
+      border-radius: 40px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .option-item {
+      background: #ffffff;
+      border-radius: 18px;
+      padding: 14px 18px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      border: 1px solid #e2e8f0;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .option-item:hover {
+      transform: scale(1.02);
+      border-color: #0f3b2c;
+    }
+
+    .option-item.active-opt {
+      background: linear-gradient(135deg, #0f3b2c, #1e5a4a);
+      color: white;
+      transform: scale(1.03);
+    }
+
+    .correct-opt {
+      background: #d1fae5 !important;
+      border: 2px solid #10b981 !important;
+      cursor: default;
+    }
+
+    .wrong-opt {
+      background: #fee2e2 !important;
+      border: 2px solid #ef4444 !important;
+      cursor: default;
+    }
+
+    .opt-letter {
+      font-weight: 800;
+      background: white;
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 14px;
+    }
+
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 20px;
+      margin-bottom: 12px;
+    }
+
+    .action-btn {
+      flex: 1;
+      padding: 14px 8px;
+      border-radius: 50px;
+      background: #f1f5f9;
+      border: none;
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .primary-btn {
+      background: var(--nta-primary);
+      color: white;
+    }
+
+    .timer-circle {
+      background: radial-gradient(circle at center, #111827, #000);
+      border: 2px solid #facc15;
+      padding: 10px 20px;
+      border-radius: 50px;
+      font-family: monospace;
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: #facc15;
+      box-shadow: 0 0 15px rgba(250, 204, 21, 0.5);
+    }
+
+    .palette-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+      padding: 16px;
+    }
+
+    .pal-num {
+      background: #f1f5f9;
+      border-radius: 12px;
+      aspect-ratio: 1/1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .pal-num:hover {
+      transform: scale(1.1);
+    }
+
+    .pal-answered {
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: white;
+    }
+
+    .pal-marked {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: white;
+    }
+
+    .pal-visited {
+      background: #64748b;
+      color: white;
+    }
+
+    .pal-current {
+      border: 3px solid var(--nta-primary);
+      background: #e0e7ff;
+      transform: scale(1.02);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .legend {
+      display: flex;
+      justify-content: space-evenly;
+      padding: 12px;
+      border-top: 1px solid #eef2ff;
+      font-size: 0.75rem;
+    }
+
+    .legend-color {
+      width: 14px;
+      height: 14px;
+      border-radius: 4px;
+      display: inline-block;
+    }
+
+    .analysis-box {
+      background: #eef2ff;
+      border-radius: 24px;
+      padding: 12px;
+      margin: 12px;
+    }
+
+    .dark-toggle {
+      background: rgba(255, 255, 255, 0.15);
+      border: none;
+      color: white;
+      padding: 8px 12px;
+      border-radius: 40px;
+      font-size: 0.9rem;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .notice-banner {
+      background: #ffedd5;
+      border-left: 6px solid #f97316;
+      padding: 12px 16px;
+      border-radius: 20px;
+      margin: 12px 0;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.85rem;
+    }
+
+    #floatingNav {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      display: flex;
+      gap: 10px;
+      z-index: 999;
+    }
+
+    #floatingNav button {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      border: none;
+      background: #0f3b2c;
+      color: white;
+      font-size: 1.2rem;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    #floatingNav button:active {
+      transform: scale(0.9);
+    }
+
+    .result-highlight {
+      font-size: 2rem;
+      font-weight: 800;
+      color: #10b981;
+      text-shadow: 0 0 10px rgba(16, 185, 129, 0.5);
+    }
+
+    @media (max-width: 480px) {
+      .timer-circle { font-size: 1.2rem; padding: 6px 14px; }
+      .q-text { font-size: 1rem; }
+      .btn-block { padding: 14px; }
+      .card-header { flex-direction: column; align-items: stretch; }
+      #floatingNav button { width: 45px; height: 45px; }
+    }
+  </style>
+</head>
+<body>
+
+<div id="loadingOverlay" class="loading-overlay hidden">
+  <div class="loader-spinner"></div>
+  <div id="loadingMessage" style="color:white; margin-top:20px;">Loading...</div>
+</div>
+
+<div class="app-header">
+  <div class="logo"><i class="fas fa-flask"></i><h2>CUET Chemistry 2026 <span class="version-tag"><i class="fas fa-bolt"></i> Hard Mock 2</span></h2></div>
+  <div style="display: flex; align-items: center; gap: 10px;">
+    <button id="darkModeToggle" class="dark-toggle"><i class="fas fa-moon"></i></button>
+    <div class="badge-user" id="headerNameDisplay"><i class="fas fa-id-card"></i> Candidate</div>
+  </div>
+</div>
+
+<div class="container">
+  <div id="welcomePanel" class="card-modern">
+    <div class="welcome-hero">
+      <i class="fas fa-atom"></i>
+      <h2 style="margin: 16px 0;">NTA CUET Chemistry 2026<br>Hard Level Mock Test 2 (NCERT + PYQ based)</h2>
+      <p style="color:#475569;"> 40 MCQs | +5 / -1 | 60 min | Physical · Inorganic · Organic · Polymers</p>
+      <div class="notice-banner">
+        <i class="fas fa-info-circle" style="font-size:1.2rem;"></i>
+        <span> Strictly designed for latest CUET pattern. Detailed hints & explanations included.</span>
+      </div>
+      <div class="input-group"><i class="fas fa-user-pen"></i><input type="text" id="candidateNameField" placeholder="Enter Roll No. / Name" autocomplete="off"></div>
+      <button id="proceedToInstBtn" class="btn-block"><i class="fas fa-arrow-right"></i> Start Examination</button>
+      <div class="flex-btns">
+        <button id="viewLiveLeaderboardBtn" class="btn-block btn-outline"><i class="fas fa-trophy"></i> Leaderboard</button>
+        <button id="quickStatsBtn" class="btn-block btn-outline"><i class="fas fa-chart-line"></i> My Stats</button>
+      </div>
+      <div id="resumeSection" class="hidden" style="margin-top: 16px;">
+        <button id="resumeMockBtn" class="btn-block" style="background:#d97706;"><i class="fas fa-play-circle"></i> Resume Test</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="instructionsPanel" class="card-modern hidden">
+    <div class="card-header"><i class="fas fa-circle-info"></i> Exam Instructions (Chemistry Hard 2026)</div>
+    <div style="padding: 20px;">
+      <ul style="margin-left: 20px; line-height: 1.8;">
+        <li><i class="fas fa-check-circle" style="color:#10b981;"></i> 40 Chemistry questions: Physical, Inorganic, Organic & Analytical</li>
+        <li><i class="fas fa-ban"></i> Negative marking: -1 for wrong, +5 for correct</li>
+        <li><i class="fas fa-mobile-screen-button"></i> Swipe left/right · Touch optimised</li>
+        <li><i class="fas fa-lightbulb"></i> Detailed hints & concept explanations</li>
+        <li><i class="fas fa-stopwatch"></i> Strict 60 min timer · Auto-submit</li>
+        <li><i class="fas fa-chart-simple"></i> Export reports, leaderboard, review answers</li>
+      </ul>
+      <div class="action-row" style="margin-top: 24px;">
+        <button id="confirmStartExam" class="action-btn primary-btn">I agree & Start</button>
+        <button id="backToWelcomeBtn" class="action-btn">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="testPanel" class="hidden">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+      <span style="background:white; padding: 8px 16px; border-radius: 60px; font-weight:600;"><i class="fas fa-list"></i> Q <span id="currentQno">1</span>/40</span>
+      <div class="timer-circle" id="liveTimer">60:00</div>
+    </div>
+    <div class="card-modern">
+      <div class="card-header">
+        <span><i class="fas fa-flask"></i> <span id="sectionLabel">Topic</span></span>
+        <span><span id="difficultyBadge" style="background:#fef3c7; padding:4px 12px; border-radius:40px; font-size:0.7rem;"> HARD</span></span>
+      </div>
+      <div class="question-panel">
+        <div id="chapterTagDisplay" class="chapter-tag">Subject</div>
+        <div id="questionText" class="q-text">Loading question...</div>
+        <div id="optionsList"></div>
+        <div class="action-row">
+          <button id="prevQMobile" class="action-btn"><i class="fas fa-chevron-left"></i> Prev</button>
+          <button id="nextQMobile" class="action-btn">Next <i class="fas fa-chevron-right"></i></button>
+          <button id="markReviewMobile" class="action-btn warning-btn"><i class="fas fa-flag"></i> Mark</button>
+          <button id="hintBtnMobile" class="action-btn hint-btn"><i class="fas fa-lightbulb"></i> Hint</button>
+          <button id="clearMobile" class="action-btn"><i class="fas fa-eraser"></i> Clear</button>
+        </div>
+        <button id="saveAndNextMobile" class="btn-block primary-btn" style="margin-top:6px;"><i class="fas fa-save"></i> Save & Next</button>
+      </div>
+    </div>
+    <div class="card-modern">
+      <div class="card-header"> Question Palette & Analysis</div>
+      <div id="paletteGrid" class="palette-grid"></div>
+      <div class="legend">
+        <span><span class="legend-color" style="background:#10b981;"></span> Answered</span>
+        <span><span class="legend-color" style="background:#f59e0b;"></span> Marked</span>
+        <span><span class="legend-color" style="background:#94a3b8;"></span> Visited</span>
+      </div>
+      <div class="analysis-box" id="livePerformanceBox">
+        <i class="fas fa-chart-line"></i> Attempted: <span id="attemptCount">0</span> | Trend: <span id="trendMsg">—</span> | Unanswered: <span id="unansweredCount">40</span>
+      </div>
+      <div style="padding: 16px;">
+        <button id="finalSubmitTestBtn" class="btn-block" style="background: #dc2626;"><i class="fas fa-check-double"></i> Submit Exam</button>
+        <button id="pauseSaveBtn" class="btn-block btn-outline" style="margin-top:8px;"><i class="fas fa-pause-circle"></i> Save Progress</button>
+        <button id="fullScreenBtn" class="btn-block btn-outline" style="margin-top:8px;"><i class="fas fa-expand"></i> Focus Mode</button>
+        <div class="flex-btns" style="margin-top:12px;">
+          <button id="quickNavBtn" class="action-btn"><i class="fas fa-random"></i> Unanswered</button>
+          <button id="jumpMarkedBtn" class="action-btn"><i class="fas fa-flag"></i> Marked</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="resultPanel" class="card-modern hidden"></div>
+</div>
+
+<div id="floatingNav">
+  <button id="floatPrevBtn"><i class="fas fa-chevron-left"></i></button>
+  <button id="floatNextBtn"><i class="fas fa-chevron-right"></i></button>
+</div>
+
+<script>
+  (function(){
+    "use strict";
+    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzH1r2SCsbNBCO2ae-E0llDwWOHhKy0lnq-lTAoFNZt16Oy21rNMnYCbZTY_efxQ4Sn_w/exec';
+    const CURRENT_TEST_CODE = 'CHEM02';
+    const CURRENT_TEST_NAME = 'CUET Chemistry Mock Test 2 (Hard)';
+
+    // 40 HIGH DIFFICULTY CHEMISTRY QUESTIONS (NCERT + PYQ aligned)
+    // All special characters replaced with HTML entities for proper display
+    const QUESTIONS = [
+      { text: "Which of the following aqueous solutions will have the highest boiling point?", opts: ["1.0 M KNO&sup3;", "1.0 M Na&sup3;PO&acirc;&#8304;", "1.0 M BaCl&acirc;", "1.0 M Glucose"], correct: 1, correctAns: "1.0 M Na&sup3;PO&acirc;&#8304;", explanation: "Higher van't Hoff factor (i=4 for Na&sup3;PO&acirc;&#8304;) gives maximum elevation in boiling point.", hint: "&Delta;T_b = i K_b m; higher i = higher boiling point.", cat: "Physical Chemistry", correctIdx:1 },
+      { text: "For a first-order reaction, t&acirc;&#8320;/&acirc; = 20 min. Time for 99.9% completion is approx:", opts: ["100 min", "200 min", "400 min", "60 min"], correct: 1, correctAns: "200 min", explanation: "t_{99.9%} = (2.303/k) log(1000) &asymp; 10 &times; t&acirc;&#8320;/&acirc; = 200 min.", hint: "99.9% means 0.1% remains, ratio = 1000.", cat: "Chemical Kinetics", correctIdx:1 },
+      { text: "Molar conductivity of 0.05 M BaCl&acirc; is 220 S cm&acirc; mol&acirc;&#8315;&#185;. Its conductivity (&kappa;) is:", opts: ["0.011 S cm&acirc;&#8315;&#185;", "0.11 S cm&acirc;&#8315;&#185;", "1.1 S cm&acirc;&#8315;&#185;", "0.0011 S cm&acirc;&#8315;&#185;"], correct: 0, correctAns: "0.011 S cm&acirc;&#8315;&#185;", explanation: "&kappa; = (&Lambda;_m &times; M)/1000 = (220 &times; 0.05)/1000 = 0.011 S cm&acirc;&#8315;&#185;.", hint: "&Lambda;_m = (&kappa; &times; 1000)/M", cat: "Electrochemistry", correctIdx:0 },
+      { text: "In FCC lattice, a face-centered atom is shared by how many unit cells?", opts: ["4", "2", "6", "8"], correct: 1, correctAns: "2", explanation: "Face center is shared between two adjacent unit cells.", hint: "Corner = 8, face = 2, edge=4.", cat: "Solid State", correctIdx:1 },
+      { text: "Tyndall effect in colloids depends on:", opts: ["Charge on particles", "Particle size", "Viscosity", "Coagulation value"], correct: 1, correctAns: "Particle size", explanation: "Optical property due to scattering of light by colloidal particles.", hint: "Not related to charge.", cat: "Surface Chemistry", correctIdx:1 },
+      { text: "Correct order of spin-only magnetic moment:", opts: ["[Fe(CN)&acirc;&#8326;]&acirc;&#8308;&#8315; > [MnCl&acirc;&#8324;]&acirc;&#178;&#8315; > [CoCl&acirc;&#8324;]&acirc;&#178;&#8315;", "[MnCl&acirc;&#8324;]&acirc;&#178;&#8315; > [CoCl&acirc;&#8324;]&acirc;&#178;&#8315; > [Fe(CN)&acirc;&#8326;]&acirc;&#8308;&#8315;", "[CoCl&acirc;&#8324;]&acirc;&#178;&#8315; > [MnCl&acirc;&#8324;]&acirc;&#178;&#8315; > [Fe(CN)&acirc;&#8326;]&acirc;&#8308;&#8315;", "[Fe(CN)&acirc;&#8326;]&acirc;&#8308;&#8315; > [CoCl&acirc;&#8324;]&acirc;&#178;&#8315; > [MnCl&acirc;&#8324;]&acirc;&#178;&#8315;"], correct: 1, correctAns: "[MnCl&acirc;&#8324;]&acirc;&#178;&#8315; > [CoCl&acirc;&#8324;]&acirc;&#178;&#8315; > [Fe(CN)&acirc;&#8326;]&acirc;&#8308;&#8315;", explanation: "Mn&acirc;&#178;&#8315;(5 unpaired) > Co&acirc;&#178;&#8315;(3) > Fe&acirc;&#178;&#8315; low spin (0).", hint: "Weak field ligands give more unpaired electrons.", cat: "Coordination Chemistry", correctIdx:1 },
+      { text: "Which lanthanoid ion is diamagnetic?", opts: ["Ce&acirc;&#8308;&#8315;", "Sm&acirc;&#178;&#8315;", "Eu&acirc;&#178;&#8315;", "Gd&acirc;&#179;&#8315;"], correct: 0, correctAns: "Ce&acirc;&#8308;&#8315;", explanation: "Ce&acirc;&#8308;&#8315; has 4f&acirc;&#8308; configuration, no unpaired electrons.", hint: "f&acirc;&#8308; or f&acirc;&#185;&#8308; are diamagnetic.", cat: "d & f Block", correctIdx:0 },
+      { text: "Match List-I (Ore) with List-II (Metal): Siderite, Malachite, Bauxite, Calamine", opts: ["A-III, B-I, C-II, D-IV", "A-II, B-I, C-IV, D-III", "A-IV, B-III, C-II, D-I", "A-I, B-IV, C-III, D-II"], correct: 0, correctAns: "A-III(Fe), B-I(Cu), C-II(Al), D-IV(Zn)", explanation: "Siderite = FeCO&acirc;&#179;, Malachite = Cu&acirc;CO&acirc;(OH)&acirc;, Bauxite = Al&acirc;O&acirc;&middot;2H&acirc;O, Calamine = ZnCO&acirc;&#179;.", hint: "Memorize common ores.", cat: "Metallurgy", correctIdx:0 },
+      { text: "Geometry of XeF&acirc;&#8324; is:", opts: ["Tetrahedral", "Square Planar", "Pyramidal", "Octahedral"], correct: 1, correctAns: "Square Planar", explanation: "Xe sp&acirc;d&acirc; hybridized, 2 lone pairs opposite &rarr; square planar.", hint: "VSEPR: AX&acirc;E&acirc;.", cat: "p-Block", correctIdx:1 },
+      { text: "Strongest acid among HClO, HClO&acirc;, HClO&acirc;&#179;, HClO&acirc;&#8308;:", opts: ["HClO", "HClO&acirc;", "HClO&acirc;&#179;", "HClO&acirc;&#8308;"], correct: 3, correctAns: "HClO&acirc;&#8308;", explanation: "Higher oxidation state of Cl, more resonance stability of conjugate base.", hint: "Acidity increases with oxidation number.", cat: "p-Block", correctIdx:3 },
+      { text: "Propene + HBr (benzoyl peroxide) major product:", opts: ["2-Bromopropane", "1-Bromopropane", "1,2-Dibromopropane", "2-Bromopropan-2-ol"], correct: 1, correctAns: "1-Bromopropane", explanation: "Anti-Markovnikov addition due to peroxide effect.", hint: "Peroxide leads to free radical mechanism.", cat: "Organic Chemistry", correctIdx:1 },
+      { text: "Which does NOT undergo aldol condensation?", opts: ["Acetaldehyde", "Propanal", "Benzaldehyde", "Acetone"], correct: 2, correctAns: "Benzaldehyde", explanation: "Benzaldehyde lacks &alpha;-hydrogen.", hint: "&alpha;-H required for enolate.", cat: "Carbonyl Compounds", correctIdx:2 },
+      { text: "Lucas reagent distinguishes:", opts: ["Aldehydes & Ketones", "Primary, Sec, Tert alcohols", "Alkanes & Alkenes", "Acids & Esters"], correct: 1, correctAns: "Alcohols", explanation: "Anhyd. ZnCl&acirc; + conc. HCl; turbidity speed differentiates.", hint: "Tertiary > secondary > primary.", cat: "Alcohols", correctIdx:1 },
+      { text: "Strongest base in aqueous solution:", opts: ["Methylamine", "Dimethylamine", "Trimethylamine", "Ammonia"], correct: 1, correctAns: "Dimethylamine", explanation: "2&deg; amine has +I effect and solvation balance.", hint: "Order: 2&deg; > 1&deg; > 3&deg; > NH&acirc; in water.", cat: "Amines", correctIdx:1 },
+      { text: "Reimer-Tiemann reaction uses:", opts: ["CHCl&acirc; + NaOH", "CO&acirc; + NaOH", "CH&acirc;Cl + AlCl&acirc;", "KMnO&acirc;&#8308;"], correct: 0, correctAns: "CHCl&acirc;/NaOH", explanation: "Forms salicylaldehyde from phenol.", hint: "Chloroform + base.", cat: "Organic", correctIdx:0 },
+      { text: "Linkage in Amylopectin:", opts: ["&alpha;-1,4 only", "&alpha;-1,4 and &alpha;-1,6", "&beta;-1,4 only", "&alpha;-1,6 only"], correct: 1, correctAns: "&alpha;-1,4 & &alpha;-1,6", explanation: "Amylopectin is branched via &alpha;-1,6.", hint: "Starch component.", cat: "Biomolecules", correctIdx:1 },
+      { text: "Non-reducing sugar:", opts: ["Glucose", "Fructose", "Sucrose", "Maltose"], correct: 2, correctAns: "Sucrose", explanation: "Glycosidic linkage between anomeric carbons.", hint: "No free aldehyde/keto group.", cat: "Biomolecules", correctIdx:2 },
+      { text: "Polymer for non-stick cookware:", opts: ["PVC", "PTFE", "Nylon-6", "Bakelite"], correct: 1, correctAns: "PTFE", explanation: "Polytetrafluoroethylene (Teflon).", hint: "Fluorine containing.", cat: "Polymers", correctIdx:1 },
+      { text: "Monomer of Nylon-6:", opts: ["Caprolactam", "Adipic acid", "Hexamethylenediamine", "Styrene"], correct: 0, correctAns: "Caprolactam", explanation: "Ring-opening polymerization of caprolactam.", hint: "Single monomer polyamide.", cat: "Polymers", correctIdx:0 },
+      { text: "Transition metal ions colored due to:", opts: ["d-d transitions", "Charge transfer", "Refraction", "Lattice defects"], correct: 0, correctAns: "d-d transitions", explanation: "Splitting of d-orbitals absorbs visible light.", hint: "Crystal field theory.", cat: "d & f Block", correctIdx:0 },
+      { text: "K&acirc;Cr&acirc;O&acirc;&#8315; in acidic medium changes to:", opts: ["Cr&acirc;&#179;&#8315; (Green)", "CrO&acirc;&#8324;&#178;&#8315; (Yellow)", "Cr&acirc;O&acirc;&#179; (Green)", "CrO&acirc;Cl&acirc;"], correct: 0, correctAns: "Cr&acirc;&#179;&#8315; (Green)", explanation: "Dichromate reduced to green Cr&acirc;&#179;&#8315; ions.", hint: "Oxidizing agent itself gets reduced.", cat: "d & f Block", correctIdx:0 },
+      { text: "Hoffmann Bromamide degradation reduces carbon chain by:", opts: ["0", "1", "2", "3"], correct: 1, correctAns: "1 carbon", explanation: "RCONH&acirc; &rarr; RNH&acirc; with loss of CO&acirc;.", hint: "One carbon less amine.", cat: "Organic", correctIdx:1 },
+      { text: "Nitrogen base NOT in DNA:", opts: ["Adenine", "Guanine", "Uracil", "Cytosine"], correct: 2, correctAns: "Uracil", explanation: "Uracil is present in RNA instead of thymine.", hint: "DNA has T, RNA has U.", cat: "Biomolecules", correctIdx:2 },
+      { text: "Denaturation of proteins breaks:", opts: ["Primary only", "Secondary & tertiary", "Quaternary only", "All structures"], correct: 1, correctAns: "Secondary & tertiary", explanation: "Primary structure remains intact.", hint: "Unfolding.", cat: "Biomolecules", correctIdx:1 },
+      { text: "Henry's constant K_H increases with:", opts: ["Temperature increase", "Pressure increase", "Volume increase", "Solubility increase"], correct: 0, correctAns: "Temperature increase", explanation: "Gas solubility decreases with temperature, so K_H rises.", hint: "Higher K_H = lower solubility.", cat: "Solutions", correctIdx:0 },
+      { text: "Unit of rate constant for zero order:", opts: ["mol L&acirc;&#8315;&#185; s&acirc;&#8315;&#185;", "s&acirc;&#8315;&#185;", "L mol&acirc;&#8315;&#185; s&acirc;&#8315;&#185;", "mol&acirc; L&acirc;&#178; s&acirc;&#8315;&#185;"], correct: 0, correctAns: "mol L&acirc;&#8315;&#185; s&acirc;&#8315;&#185;", explanation: "Rate = k for zero order.", hint: "Concentration/time.", cat: "Kinetics", correctIdx:0 },
+      { text: "Role of cryolite in Al extraction:", opts: ["Reducing agent", "Lowers melting point", "Oxidizer", "Flux"], correct: 1, correctAns: "Lowers m.p. & increases conductivity", explanation: "Cryolite (Na&acirc;AlF&acirc;&#8326;) lowers fusion temperature.", hint: "Hall-Heroult process.", cat: "Metallurgy", correctIdx:1 },
+      { text: "Bi&acirc;&#8315;&#8315; is strong oxidising agent due to:", opts: ["Inert pair effect", "Small size", "High electronegativity", "Low IE"], correct: 0, correctAns: "Inert pair effect", explanation: "Bi prefers +3 state; +5 oxidizes others.", hint: "6s&acirc; inert pair.", cat: "p-Block", correctIdx:0 },
+      { text: "Shape of ClF&acirc;&#179;:", opts: ["T-shape", "Trigonal planar", "Linear", "Tetrahedral"], correct: 0, correctAns: "T-shape", explanation: "sp&acirc;d hybridized, 2 lone pairs, AX&acirc;E&acirc; &rarr; T-shape.", hint: "3 bonds, 2 lone pairs.", cat: "p-Block", correctIdx:0 },
+      { text: "Carbohydrate stored in liver:", opts: ["Starch", "Glycogen", "Cellulose", "Glucose"], correct: 1, correctAns: "Glycogen", explanation: "Animal polysaccharide stored in liver and muscles.", hint: "Animal starch.", cat: "Biomolecules", correctIdx:1 },
+      { text: "Gatterman-Koch reaction produces:", opts: ["Phenol", "Benzaldehyde", "Benzoic acid", "Aniline"], correct: 1, correctAns: "Benzaldehyde", explanation: "Benzene + CO + HCl (anhyd AlCl&acirc;) &rarr; benzaldehyde.", hint: "Formylation of aromatics.", cat: "Organic", correctIdx:1 },
+      { text: "Iodoform test given by:", opts: ["Formaldehyde", "Acetone", "Benzophenone", "Ethanol"], correct: 1, correctAns: "Acetone", explanation: "Methyl ketones give iodoform test.", hint: "CH&acirc;CO- group.", cat: "Organic", correctIdx:1 },
+      { text: "Highest oxidation state of Mn:", opts: ["+4", "+6", "+7", "+5"], correct: 2, correctAns: "+7", explanation: "In KMnO&acirc;&#8308;, Mn shows +7.", hint: "Permanganate.", cat: "d & f Block", correctIdx:2 },
+      { text: "Coordination number of Cu in [Cu(NH&acirc;)&acirc;&#8324;]SO&acirc;&#8308;:", opts: ["2", "4", "6", "5"], correct: 1, correctAns: "4", explanation: "Four NH&acirc; ligands directly attached to Cu&acirc;&#178;&#8315;.", hint: "Ammonia complex.", cat: "Coordination", correctIdx:1 },
+      { text: "Example of polydentate ligand:", opts: ["NH&acirc;", "EDTA", "H&acirc;O", "Cl&acirc;&#8315;"], correct: 1, correctAns: "EDTA", explanation: "EDTA is hexadentate (6 donor atoms).", hint: "Chelating agent.", cat: "Coordination", correctIdx:1 },
+      { text: "Natural rubber is polymer of:", opts: ["Isoprene", "Chloroprene", "Styrene", "Butadiene"], correct: 0, correctAns: "Isoprene", explanation: "2-methyl-1,3-butadiene.", hint: "Cis-polyisoprene.", cat: "Polymers", correctIdx:0 },
+      { text: "Water soluble vitamin:", opts: ["Vitamin A", "Vitamin C", "Vitamin D", "Vitamin K"], correct: 1, correctAns: "Vitamin C", explanation: "Ascorbic acid is water soluble.", hint: "B-complex & C are water soluble.", cat: "Biomolecules", correctIdx:1 },
+      { text: "Schottky defect decreases:", opts: ["Conductivity", "Density", "Melting point", "Hardness"], correct: 1, correctAns: "Density", explanation: "Vacancies created in lattice reduce density.", hint: "Stoichiometric defect.", cat: "Solid State", correctIdx:1 },
+      { text: "Isotonic solutions have same:", opts: ["Boiling point", "Vapour pressure", "Osmotic pressure", "Freezing point"], correct: 2, correctAns: "Osmotic pressure", explanation: "Equal osmotic pressure at same temperature.", hint: "&pi; = iCRT", cat: "Solutions", correctIdx:2 },
+      { text: "Cannizzaro reaction is given by:", opts: ["Acetaldehyde", "Benzaldehyde", "Acetone", "Propanal"], correct: 1, correctAns: "Benzaldehyde", explanation: "Aldehyde without &alpha;-hydrogen undergoes disproportionation.", hint: "Concentrated alkali.", cat: "Carbonyl", correctIdx:1 }
+    ];
+
+    const TOTAL_QS = 40;
+    let appState = { userName: localStorage.getItem('cuet_chem_user') || '', answers: {}, markedSet: new Set(), visitedSet: new Set(), currentIdx: 0, timeLeft: 60 * 60, timerInterval: null, testActive: false, examSubmitted: false, reviewMode: false };
+    
+    function calculatePercentile(score) { const maxScore = TOTAL_QS * 5; const minScore = -TOTAL_QS; let normalized = (score - minScore) / (maxScore - minScore); normalized = Math.min(1, Math.max(0, normalized)); return (Math.pow(normalized, 0.85) * 100).toFixed(2); }
+    function formatTimeSec(sec){ let m = Math.floor(sec/60); let s = sec % 60; return `${m}m ${s}s`; }
+    function getPerformanceTag(score) { if (score >= 160) return " Chemistry Topper"; if (score >= 120) return " Excellent"; if (score >= 80) return " Good effort"; return " Need more practice"; }
+    function speedAnalysis() { const attempted = Object.keys(appState.answers).length; const timeUsed = 3600 - appState.timeLeft; if (timeUsed <= 0) return "0 Q/min"; return (attempted / (timeUsed / 60)).toFixed(2) + " Q/min"; }
+    function estimateRank(percentile) { return Math.round((100 - parseFloat(percentile)) / 100 * 50000); }
+    function showLoading(msg) { document.getElementById('loadingMessage').innerText = msg; document.getElementById('loadingOverlay').classList.remove('hidden'); }
+    function hideLoading() { document.getElementById('loadingOverlay').classList.add('hidden'); }
+    function showToast(title, icon='success', timer=1800) { Swal.fire({ toast: true, position: 'top-end', icon, title, showConfirmButton: false, timer }); }
+    function updateAttemptStats() { const att = Object.keys(appState.answers).length; document.getElementById('attemptCount').innerText = att; document.getElementById('unansweredCount').innerText = TOTAL_QS - att; document.getElementById('trendMsg').innerHTML = att > 20 ? " Strong pace" : " Keep improving"; }
+    function persistLocal() { if (!appState.testActive || appState.reviewMode) return; const save = { answers: appState.answers, marked: Array.from(appState.markedSet), visited: Array.from(appState.visitedSet), currentIdx: appState.currentIdx, timeLeft: appState.timeLeft, userName: appState.userName }; localStorage.setItem('cuet_chem_progress', JSON.stringify(save)); }
+    function loadSavedProgress() { const saved = localStorage.getItem('cuet_chem_progress'); if (saved) { try { const d = JSON.parse(saved); if (d.answers && Object.keys(d.answers).length) { appState.answers = d.answers; appState.markedSet = new Set(d.marked); appState.visitedSet = new Set(d.visited); appState.currentIdx = d.currentIdx; appState.timeLeft = d.timeLeft; appState.userName = d.userName || appState.userName; document.getElementById('resumeSection').classList.remove('hidden'); } } catch(e){} } }
+    function startTimerUI() { if (appState.timerInterval) clearInterval(appState.timerInterval); appState.timerInterval = setInterval(() => { if (!appState.testActive || appState.reviewMode) return; if (appState.timeLeft <= 0) { clearInterval(appState.timerInterval); finishExamAuto(); } else { appState.timeLeft--; const mins = Math.floor(appState.timeLeft / 60); const secs = appState.timeLeft % 60; document.getElementById('liveTimer').innerText = `${mins}:${secs.toString().padStart(2,'0')}`; persistLocal(); } }, 1000); }
+    async function finishExamAuto() { if (appState.testActive && !appState.examSubmitted) await submitMockExam(); }
+    function renderPaletteGrid() { const grid = document.getElementById('paletteGrid'); grid.innerHTML = ''; for (let i=0; i<TOTAL_QS; i++) { const btn = document.createElement('div'); btn.className = 'pal-num'; btn.innerText = i+1; if (appState.answers[i] !== undefined) btn.classList.add('pal-answered'); else if (appState.markedSet.has(i)) btn.classList.add('pal-marked'); else if (appState.visitedSet.has(i)) btn.classList.add('pal-visited'); if (i === appState.currentIdx) btn.classList.add('pal-current'); btn.onclick = () => { appState.currentIdx = i; renderCurrentQuestion(); }; grid.appendChild(btn); } }
+    function renderCurrentQuestion() { if ((!appState.testActive && !appState.reviewMode && !appState.examSubmitted)) return; const q = QUESTIONS[appState.currentIdx]; appState.visitedSet.add(appState.currentIdx); document.getElementById('currentQno').innerText = appState.currentIdx+1; document.getElementById('questionText').innerHTML = q.text; document.getElementById('sectionLabel').innerHTML = q.cat; document.getElementById('chapterTagDisplay').innerHTML = ` ${q.cat}`; const optsDiv = document.getElementById('optionsList'); optsDiv.innerHTML = ''; q.opts.forEach((opt, idx) => { let extraClass = ""; if (appState.reviewMode) { if (idx === q.correct) extraClass = "correct-opt"; if (appState.answers[appState.currentIdx] === idx && idx !== q.correct) extraClass = "wrong-opt"; } else { if (appState.answers[appState.currentIdx] === idx) extraClass = "active-opt"; } const optDiv = document.createElement('div'); optDiv.className = `option-item ${extraClass}`; optDiv.innerHTML = `<div class="opt-letter">${String.fromCharCode(65+idx)}</div><div style="flex:1">${opt}</div>`; if (!appState.reviewMode) { optDiv.onclick = () => { if (appState.testActive) { appState.answers[appState.currentIdx] = idx; renderCurrentQuestion(); updateAttemptStats(); showToast(" Answer saved", "success", 600); persistLocal(); } }; } optsDiv.appendChild(optDiv); }); if (appState.reviewMode) { const expDiv = document.createElement("div"); expDiv.style.marginTop = "12px"; expDiv.style.padding = "12px"; expDiv.style.borderRadius = "16px"; expDiv.style.background = "#eef2ff"; if (document.body.classList.contains('dark')) expDiv.style.background = "#1e293b"; expDiv.innerHTML = `<strong> Explanation:</strong><br>${q.explanation}<br><button id="exitReviewBtn" class="btn-block" style="margin-top:12px;"> Exit Review</button>`; optsDiv.appendChild(expDiv); document.getElementById('exitReviewBtn')?.addEventListener('click',()=>{ appState.reviewMode=false; window.location.reload(); }); } renderPaletteGrid(); updateAttemptStats(); if(!appState.reviewMode) persistLocal(); }
+    function navigateQuestion(delta) { let newIdx = appState.currentIdx + delta; if (newIdx >= 0 && newIdx < TOTAL_QS) { appState.currentIdx = newIdx; renderCurrentQuestion(); } else showToast(delta>0 ? " Last question" : " First question", "info"); }
+    function showHint() { if(appState.reviewMode) return; const q = QUESTIONS[appState.currentIdx]; Swal.fire({ title: ' Smart Hint', html: `<div style="text-align:left;"><p><strong>Q${appState.currentIdx+1}:</strong> ${q.text}</p><p> ${q.hint}</p><p> ${q.cat}</p></div>`, icon: 'info' }); }
+    function jumpToUnanswered() { for (let i=0;i<TOTAL_QS;i++) if (appState.answers[i]===undefined) { appState.currentIdx=i; renderCurrentQuestion(); showToast(` Q ${i+1}`,"info"); return; } showToast(" All answered!","success"); }
+    function jumpToMarked() { let arr=Array.from(appState.markedSet); if(!arr.length){ showToast(" No marked","info"); return; } let next=arr.find(idx=>idx>appState.currentIdx)??arr[0]; appState.currentIdx=next; renderCurrentQuestion(); showToast(` Marked Q${next+1}`,"info"); }
+    async function submitScoreToBackend(score, correct, wrong, accuracy) { try { await fetch(APPS_SCRIPT_URL, { method:'POST', mode:'no-cors', headers:{'Content-Type':'application/json'}, body:JSON.stringify({ name:appState.userName, score, correct, wrong, accuracy, testMode:'CHEMISTRY_HARD_MOCK2', testCode: CURRENT_TEST_CODE, testName: CURRENT_TEST_NAME, totalQuestions:TOTAL_QS, difficulty:'Hard', section:'Chemistry' }) }); } catch(e){} }
+    async function submitMockExam() { if(!appState.testActive) return; showLoading(" Evaluating..."); appState.testActive=false; appState.examSubmitted=true; clearInterval(appState.timerInterval); let correct=0,wrong=0; for(let i=0;i<TOTAL_QS;i++){ const ans=appState.answers[i]; if(ans!==undefined) { ans===QUESTIONS[i].correct ? correct++ : wrong++; } } const score=correct*5 - wrong*1; const accuracy=correct+wrong===0?0:((correct/(correct+wrong))*100).toFixed(1); await submitScoreToBackend(score,correct,wrong,accuracy); localStorage.removeItem('cuet_chem_progress'); hideLoading(); showResultScreen(score,correct,wrong,accuracy); }
+    function showResultScreen(score,correct,wrong,acc) { document.getElementById('testPanel').classList.add('hidden'); const resDiv=document.getElementById('resultPanel'); resDiv.classList.remove('hidden'); const percentile = calculatePercentile(score); const perfTag = getPerformanceTag(score); const timeUsedSec = 3600 - appState.timeLeft; const speed = speedAnalysis(); const rankEst = estimateRank(percentile); resDiv.innerHTML=`<div class="card-header"> Chemistry Scorecard</div><div style="padding:24px; text-align:center;"><div style="display:grid; grid-template-columns:1fr 1fr; gap:20px;"><div><h3> Score</h3><span class="result-highlight">${score}</span></div><div><h3> Correct</h3><span style="color:#10b981; font-size:1.8rem;">${correct}</span></div><div><h3> Wrong</h3><span style="color:#ef4444; font-size:1.8rem;">${wrong}</span></div><div><h3> Accuracy</h3><span style="font-size:1.8rem;">${acc}%</span></div><div><h3> Percentile</h3><span style="font-size:1.8rem; color:#0ea5e9;">${percentile}%</span></div><div><h3> Rank Est.</h3><span style="font-size:1.2rem;">#${rankEst}</span></div><div><h3> Time Used</h3><span>${formatTimeSec(timeUsedSec)}</span></div><div><h3> Speed</h3><span>${speed}</span></div></div><h3 style="margin-top:12px;">${perfTag}</h3><div class="action-row" style="margin-top:24px;"><button id="pdfReportBtn" class="action-btn primary-btn"> PDF Report</button><button id="sectionalAnalysisBtn" class="action-btn" style="background:#0f3b2c;color:white;"> Sectional</button><button id="exportFullCsvBtn" class="action-btn"> Full CSV</button><button id="exportWrongCsvBtn" class="action-btn"> Wrong CSV</button><button id="leaderboardResultBtn" class="action-btn" style="background:#d97706;color:white;"> Leaderboard</button><button id="reviewTestBtn" class="action-btn" style="background:#0ea5e9;color:white;"> Review Answers</button><button id="newTestBtn" class="action-btn"> New Test</button></div></div>`; 
+      document.getElementById('pdfReportBtn').onclick = () => { const { jsPDF } = window.jspdf; const doc = new jsPDF(); doc.setFontSize(16); doc.text("CUET Chemistry Full Report", 20, 20); doc.setFontSize(12); doc.text(`Name: ${appState.userName}`, 20, 35); doc.text(`Score: ${score}`, 20, 45); doc.text(`Percentile: ${percentile}%`, 20, 55); doc.save(`Chemistry_Report_${appState.userName}.pdf`); };
+      document.getElementById('sectionalAnalysisBtn').onclick=()=>{ let cats={}; for(let i=0;i<TOTAL_QS;i++){ let c=QUESTIONS[i].cat; if(!cats[c]) cats[c]={c:0,w:0,u:0}; let a=appState.answers[i]; if(a!==undefined) a===QUESTIONS[i].correct?cats[c].c++:cats[c].w++; else cats[c].u++; } let html='<h3>Sectional Analysis</h3>'; for(let k in cats){ html+=`<div><strong>${k}</strong> ${cats[k].c} ${cats[k].w} ${cats[k].u}</div>`; } Swal.fire({title:'Chemistry Sectionals',html:`${html}<button id="closeSecBtn" class="btn-block">Close</button>`,showConfirmButton:false,didRender:()=>document.getElementById('closeSecBtn')?.addEventListener('click',()=>Swal.close())}); };
+      document.getElementById('exportFullCsvBtn').onclick=()=>exportCSV(false); document.getElementById('exportWrongCsvBtn').onclick=()=>exportCSV(true); document.getElementById('leaderboardResultBtn').onclick=()=>renderLeaderboardModal(); document.getElementById('reviewTestBtn').onclick = () => { appState.reviewMode = true; appState.testActive = false; document.getElementById('resultPanel').classList.add('hidden'); document.getElementById('testPanel').classList.remove('hidden'); renderCurrentQuestion(); }; document.getElementById('newTestBtn').onclick=()=>window.location.reload(); }
+    function exportCSV(onlyWrong=false) { let rows=[["Q#","Question","Your","Correct","Status","Topic"]]; for(let i=0;i<TOTAL_QS;i++){ const q=QUESTIONS[i]; let ua=appState.answers[i]; let uaText=ua!==undefined?q.opts[ua]:"NA"; let status=ua===undefined?"Unanswered":ua===q.correct?"Correct":"Wrong"; if(onlyWrong && status!=="Wrong") continue; rows.push([i+1,q.text,uaText,q.correctAns,status,q.cat]); } let csv=rows.map(r=>r.map(c=>`"${String(c).replace(/"/g,'""')}"`).join(',')).join('\n'); const blob=new Blob(["\uFEFF"+csv],{type:'text/csv'}); const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=onlyWrong?`wrong_${appState.userName}.csv`:`full_${appState.userName}.csv`; a.click(); URL.revokeObjectURL(a.href); }
+    async function fetchLeaderboard() { try { showLoading("Leaderboard..."); const res=await fetch(`${APPS_SCRIPT_URL}?action=leaderboard&testCode=${CURRENT_TEST_CODE}`); const data=await res.json(); hideLoading(); return Array.isArray(data)?data:[]; } catch(e){ hideLoading(); return []; } }
+    async function renderLeaderboardModal() { let data=await fetchLeaderboard(); if(!data.length) data=[{name:"Chemistry Champ",score:180},{name:"NTA Aspirant",score:165}]; data.sort((a,b)=>b.score-a.score); let top50 = data.slice(0,50); let html=`<div><h3> Chemistry Leaderboard</h3><div style="max-height:400px; overflow-y:auto;"><table style="width:100%; border-collapse:collapse;"><tr><th>Rank</th><th>Name</th><th>Score</th></tr>`; top50.forEach((e,i)=>html+=`<tr><td>${i+1}</td><td>${e.name||"Anonymous"}</td><td>${e.score}</td></tr>`); html+=`</table></div><button id="closeLBGlobal" class="btn-block" style="margin-top:12px;">Close</button></div>`; Swal.fire({title:'',html,showConfirmButton:false,didRender:()=>document.getElementById('closeLBGlobal')?.addEventListener('click',()=>Swal.close())}); }
+    function init() {
+      document.getElementById('darkModeToggle').onclick=()=>{ document.body.classList.toggle('dark'); document.getElementById('darkModeToggle').innerHTML=document.body.classList.contains('dark')?'<i class="fas fa-sun"></i>':'<i class="fas fa-moon"></i>'; };
+      let startX = 0; document.addEventListener('touchstart', e => { startX = e.touches[0].clientX; }); document.addEventListener('touchend', e => { if (!appState.testActive || appState.reviewMode) return; let dx = e.changedTouches[0].clientX - startX; if (Math.abs(dx) > 40) navigateQuestion(dx > 0 ? -1 : 1); });
+      document.getElementById('proceedToInstBtn').onclick=()=>{ const name=document.getElementById('candidateNameField').value.trim(); if(!name){ showToast(" Enter name","warning"); return; } appState.userName=name; localStorage.setItem('cuet_chem_user',name); document.getElementById('headerNameDisplay').innerHTML=`<i class="fas fa-user"></i> ${name.substring(0,15)}`; document.getElementById('welcomePanel').classList.add('hidden'); document.getElementById('instructionsPanel').classList.remove('hidden'); };
+      document.getElementById('confirmStartExam').onclick=()=>{ appState.testActive=true; appState.examSubmitted=false; appState.reviewMode=false; appState.answers={}; appState.markedSet.clear(); appState.visitedSet.clear(); appState.currentIdx=0; appState.timeLeft=60*60; localStorage.removeItem('cuet_chem_progress'); document.getElementById('welcomePanel').classList.add('hidden'); document.getElementById('instructionsPanel').classList.add('hidden'); document.getElementById('testPanel').classList.remove('hidden'); startTimerUI(); renderCurrentQuestion(); updateAttemptStats(); };
+      document.getElementById('backToWelcomeBtn').onclick=()=>{ document.getElementById('welcomePanel').classList.remove('hidden'); document.getElementById('instructionsPanel').classList.add('hidden'); };
+      document.getElementById('prevQMobile').onclick=()=>navigateQuestion(-1); document.getElementById('nextQMobile').onclick=()=>navigateQuestion(1); document.getElementById('markReviewMobile').onclick=()=>{ if(appState.testActive && !appState.reviewMode){ appState.markedSet.has(appState.currentIdx)?appState.markedSet.delete(appState.currentIdx):appState.markedSet.add(appState.currentIdx); renderPaletteGrid(); } }; document.getElementById('hintBtnMobile').onclick=()=>showHint(); document.getElementById('clearMobile').onclick=()=>{ if(appState.testActive && !appState.reviewMode){ delete appState.answers[appState.currentIdx]; renderCurrentQuestion(); updateAttemptStats(); } }; document.getElementById('saveAndNextMobile').onclick=()=>{ if(appState.answers[appState.currentIdx]!==undefined) navigateQuestion(1); else showToast(" Select an option","error"); }; document.getElementById('finalSubmitTestBtn').onclick=()=>{ if(appState.testActive) Swal.fire({ title:"Submit?", text:"You cannot edit later.", icon:"question", showCancelButton:true }).then(r=>{ if(r.isConfirmed) submitMockExam(); }); }; document.getElementById('pauseSaveBtn').onclick=()=>{ persistLocal(); showToast(" Progress saved","success"); }; document.getElementById('fullScreenBtn').onclick=()=>{ if(!document.fullscreenElement) document.documentElement.requestFullscreen(); else document.exitFullscreen(); }; document.getElementById('quickNavBtn').onclick=()=>jumpToUnanswered(); document.getElementById('jumpMarkedBtn').onclick=()=>jumpToMarked(); document.getElementById('viewLiveLeaderboardBtn').onclick=()=>renderLeaderboardModal(); document.getElementById('resumeMockBtn').onclick=()=>{ const saved=localStorage.getItem('cuet_chem_progress'); if(saved){ const d=JSON.parse(saved); appState.answers=d.answers; appState.markedSet=new Set(d.marked); appState.visitedSet=new Set(d.visited); appState.currentIdx=d.currentIdx; appState.timeLeft=d.timeLeft; appState.userName=d.userName; appState.testActive=true; appState.reviewMode=false; document.getElementById('headerNameDisplay').innerHTML=`<i class="fas fa-user"></i> ${appState.userName.substring(0,15)}`; document.getElementById('welcomePanel').classList.add('hidden'); document.getElementById('testPanel').classList.remove('hidden'); renderCurrentQuestion(); startTimerUI(); updateAttemptStats(); } else showToast(" No saved progress","error"); }; document.getElementById('quickStatsBtn').onclick = () => showToast(" Complete test to view detailed stats", "info"); document.getElementById('floatPrevBtn').onclick=()=>navigateQuestion(-1); document.getElementById('floatNextBtn').onclick=()=>navigateQuestion(1);
+      loadSavedProgress(); if(appState.userName){ document.getElementById('headerNameDisplay').innerHTML=`<i class="fas fa-user"></i> ${appState.userName.substring(0,15)}`; document.getElementById('candidateNameField').value=appState.userName; }
+    }
+    init();
+  })();
+</script>
+</body>
+</html>
